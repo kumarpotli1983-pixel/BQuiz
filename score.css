@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Delius+Unicase:wght@400;700&family=Griffy&family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Autour+One&display=swap');
+*{
+  margin: 0;
+  padding: 0;
+}
+.fullbg{
+  background-image: url('./images/exodus_bg.png');
+  /* background-position: center; */
+  background-size: cover;
+  width:100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.scoreBoard{
+  background-size:100% 100%;
+  width:800px;
+  height:500px;
+  border-radius: 40px;
+  background-color: rgba(89,8,8,0.7);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+button {
+    background-color: rgba(250, 240, 195,0.7);
+    color:rgb(89,8,8); /* Your maroon theme color */
+    border: 2px solid rgb(89, 8, 8); /* A solid ink border */
+    border-radius: 8px; /* Very sharp corners */
+    padding: 6px 14px;
+    font-family: 'griffy';
+    font-weight: 600;
+    font-size: 24px;
+    cursor: pointer;
+}
+.heading{
+  /* margin-top: -100px; */
+  margin-bottom: 50px;
+  font-family: 'Griffy';
+  color: rgb(250,240,195);
+  font-size: 40px;
+  font-weight: 500;
+  vertical-align: top;
+}
+.title{
+  font-family: "griffy";
+  color: rgb(250,240,195);
+  font-weight: 500;
+  font-size: 34px;
+}
+.para{
+  font-family: "griffy";
+  color: rgb(250,240,195);
+  font-weight: 400;
+  font-size: 34px;
+  font-size: 28px;
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+.hrline{
+  /* border: 2px solid rgb(250,240,195); */
+  background-color: rgb(250,240,195);
+  margin: 10px,0;
+  height:1.5px;
+  width:230px;
+}
+.button:hover{
+  background-color: rgba(236, 250, 195, 0.9)
+}

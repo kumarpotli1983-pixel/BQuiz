@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Bible Quiz</title>
+  <link rel="stylesheet" href="./score.css">
+</head>
+<body class="fullbg">
+  <div class="scoreBoard">
+    <h1 class="heading">The Bible Quiz</h1>
+    <div class="hrline"></div>
+    <h1 class="title">title</h1>
+    <div class="hrline"></div>
+    <p class="para">Your Score is : </p>
+    <button onclick="quitQuiz()">Quit</button>
+  </div>
+</body>
+<script>
+  // const quizType=localStorage.getItem('quizType');
+  document.querySelector('.title').innerHTML=localStorage.getItem('quizType');
+  innertxt=document.querySelector('.title');
+  if(innertxt.innerHTML=='exodus_1')
+    innertxt.innerHTML='Exodus 1-20';
+  else{
+    innertxt.innerHTML='Exodus 20-40'
+  }
+  const quitQuiz=()=>{
+      localStorage.clear();
+      window.location.href='index.html';
+    }
+    document.querySelector(".para").innerHTML="Your score is : "+localStorage.getItem('finalScore')
+</script>
+</html>

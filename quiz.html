@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Page</title>
+  <link rel="stylesheet" href="quiz.css">
+</head>
+<body class="fullbg">
+
+  <div class="c1">
+    <h1>Quiz on Exodus</h1>
+  </div><!--change later-->
+
+
+  <div class="c2">
+    <div>
+      <p class="question" id="question">This is an question.</p>
+    </div>
+
+    <div class="option" id="option1out" onclick="clickOption('1')">
+      <div class="circle1"></div>
+      <p class="optionIn" id="option1">This is an option</p>
+    </div>
+
+    <div class="option" id="option2out" onclick="clickOption('2')">
+      <div class="circle1"></div>
+      <p class="optionIn" id="option2">This is an option</p>
+    </div>
+
+    <div class="option" id="option3out" onclick="clickOption('3')">
+      <div class="circle1"></div>
+      <p class="optionIn" id="option3">This is an option</p>
+    </div>
+
+    <div class="option" id="option4out" onclick="clickOption('4')">
+      <div class="circle1"></div>
+      <p class="optionIn" id="option4">This is an option</p>
+    </div>
+  </div>
+
+
+  <div class="c3">
+    <button class="btn" onclick="previousQuestion()">Previous</button>
+    <button class="btn" onclick="quitQuiz()">Quit</button>
+    <button class="btn" onclick="nextQuestion()">Next</button>
+  </div>
+
+
+  <div class="scoreBoard">
+    <p class="scoreText">Score :</p>
+    <p class="score" id="scored">0/0</p>
+  </div>
+</body>
+<script>
+    const quizType=localStorage.getItem('quizType');
+    const questionNumber=localStorage.getItem('questionNumber');
+    let score=localStorage.getItem('score');
+    const exodusPartOneQuestions=[
+      {
+        question:'1. Who found baby Moses in the river?',
+        options: ['Miriam',"Pharaoh's daughter",'Zipporah','Jochebed'],
+        answer:1,
+      },
+      {
+        question:'2. How did God first speak to Moses in the desert?',
+        options: ['In a deep dream',"Through a fiery angel",'From a burning bush','From a dark cloud'],
+        answer:2,
+      },
+      {
+        question:'3. What name did God tell Moses to call Him?',
+        options: ['El Shaddai',"King of Kings",'Lord of Hosts','I AM WHO I AM'],
+        answer:3,
+      },
+      {
+        question:"4.What happened to Moses' staff when he threw it on the ground?",
+        options: ['It turned into a snake',"It grew olive branches",'It split a rock in half','It turned to solid gold'],
+        answer:0,
+      },
+      {
+        question:'5. What was the very first plague sent upon Egypt?',
+        options: ['Swarms of frogs',"Water turned to blood",'Three days of darkness','Hail and fire'],
+        answer:2,
+      },
+      {
+        question:'6. What animal was sacrificed for the first Passover?',
+        options: ['A young bull',"A wild desert goat",'A flawless lamb','A white dove'],
+        answer:2,
+      },
+      {
+        question:'7. How did God lead the Israelites during the day?',
+        options: ['A pillar of cloud',"A pillar of fire",'A bright star','A gentle wind'],
+        answer:0,
+      },
+      {
+        question: '8. Which sea did the Israelites cross on dry ground?',
+        options: ['The Dead Sea', 'The Mediterranean Sea', 'The Sea of Galilee', 'The Red Sea'],
+        answer: 3,
+      },
+      {
+        question: '9. What bread-like food did God provide from the sky?',
+        options: ['Manna', 'Honeycomb', 'Barley loaves', 'Fresh figs'],
+        answer: 0,
+      },
+      {
+        question: '10. On which mountain did Moses receive the Ten Commandments?',
+        options: ['Mount Ararat', 'Mount Moriah', 'Mount Sinai', 'Mount Carmel'],
+        answer: 2,
+      }
+    ];
+    const exodusPartTwoQuestions=[
+    {
+      question: '1. What did the Israelites build while Moses was on the mountain?',
+      options: ['A stone altar', 'A golden calf', 'A silver serpent', 'A wooden temple'],
+      answer: 1,
+    },
+    {
+      question: '2. Who crafted the idol for the Israelites to worship?',
+      options: ['Joshua', 'Hur', 'Aaron', 'Miriam'],
+      answer: 2,
+    },
+    {
+      question: '3. What did Moses do when he saw the idol?',
+      options: ['He joined the worship', 'He broke the stone tablets', 'He returned to Egypt', 'He built a larger altar'],
+      answer: 1,
+    },
+    {
+      question: '4. What was the portable sanctuary called?',
+      options: ['The Tabernacle', 'The Great Temple', 'The Holy Synagogue', 'The Ark'],
+      answer: 0,
+    },
+    {
+      question: '5. What rested above the mercy seat on the Ark?',
+      options: ['Two golden crowns', 'Two golden cherubim', 'A burning flame', 'A silver cross'],
+      answer: 1,
+    },
+    {
+      question: '6. What separated the Holy Place from the Most Holy Place?',
+      options: ['A golden door', 'A wall of stone', 'A thick veil', 'A river of water'],
+      answer: 2,
+    },
+    {
+      question: '7. Who were appointed as the chief craftsmen for the Tabernacle?',
+      options: ['Joshua and Caleb', 'Bezalel and Oholiab', 'Moses and Aaron', 'Nadab and Abihu'],
+      answer: 1,
+    },
+    {
+      question: '8. What was placed inside the Ark of the Covenant?',
+      options: ['The golden calf', 'Pharaoh\'s crown', 'The stone tablets', 'Joseph\'s bones'],
+      answer: 2,
+    },
+    {
+      question: '9. What happened when the Tabernacle was finally finished?',
+      options: ['God\'s glory filled it', 'It was taken to Jerusalem', 'It rained for 40 days', 'The Israelites celebrated Passover'],
+      answer: 0,
+    },
+    {
+      question: '10. What signaled the Israelites to move their camp?',
+      options: ['A trumpet blast', 'Moses raising his staff', 'The cloud lifting', 'An angel appearing'],
+      answer: 2,
+    }
+  ];
+    
+    const questionElement=document.getElementById("question");
+    const option1Element=document.getElementById("option1");
+    const option2Element=document.getElementById("option2");
+    const option3Element=document.getElementById("option3");
+    const option4Element=document.getElementById("option4");
+
+    const quitQuiz=()=>{
+      localStorage.clear();
+      window.location.href='index.html';
+    }
+    const previousQuestion=()=>{
+      if(quizType=='exodus_1')
+      {
+        if(questionNumber>1)
+        {
+          localStorage.setItem("questionNumber",parseInt(questionNumber)-1);
+          window.location.href="quiz.html";
+          setQuestion();
+        }
+        else{
+          window.alert("Minimum Reached");
+        }
+      }
+      else{
+        if(questionNumber>1)
+        {
+          localStorage.setItem("questionNumber",parseInt(questionNumber)-1);
+          window.location.href="quiz.html";
+          setQuestion();
+        }
+        else{
+          window.alert("Minimum Reached");
+        }
+      }
+    }
+ 
+    const nextQuestion=()=>{
+      if(quizType=='exodus_1')
+      {
+        if(questionNumber<exodusPartOneQuestions.length)
+        {
+          localStorage.setItem("questionNumber",parseInt(questionNumber)+1);
+          window.location.href="quiz.html";
+          setQuestion();
+        }
+        else{
+          setScore();
+          localStorage.setItem("finalScore",`${score}/${exodusPartOneQuestions.length}`);
+          window.location.href="score.html";
+        }
+      }
+      else{
+        if(questionNumber<exodusPartTwoQuestions.length)
+        {
+          localStorage.setItem("questionNumber",parseInt(questionNumber)+1);
+          window.location.href="quiz.html";
+          setQuestion();
+        }
+        else{
+          setScore();
+          localStorage.setItem("finalScore",`${score}/${exodusPartTwoQuestions.length}`);
+          window.location.href="score.html";
+        }
+      }
+    }
+
+    const status=()=>{
+      console.log(`Quiz : ${quizType}`);
+      console.log(`Question no : ${questionNumber}`);
+      console.log(`Score : ${score}`);
+    }
+
+    const clickOption=(optionNumber)=>{
+      const optionValue=document.getElementById('option'+optionNumber).innerHTML;
+      if(localStorage.getItem(`answer${questionNumber}`)===null){
+        localStorage.setItem(`answer${questionNumber}`,optionNumber);
+        console.log(localStorage.getItem(`answer${questionNumber}`))
+        selectedOption(optionNumber);
+        if(quizType=='exodus_1'){
+          if(exodusPartOneQuestions[questionNumber-1].answer===optionNumber-1){
+            score++;
+            localStorage.setItem('score',score);
+            setScore();
+          }
+        }
+        else{
+          if(exodusPartTwoQuestions[questionNumber-1].answer===optionNumber-1){
+            score++;
+            localStorage.setItem('score',score);
+            setScore();
+          }
+        }
+      }
+      else{
+        window.alert("Already Answered!")
+      }
+    };
+
+    const selectedOption=(optionNumber)=>{
+      const optionValue=document.getElementById('option'+optionNumber).innerHTML;//try later with comparing just optionNumber-1 and answer
+      if(quizType=='exodus_1')
+      {
+        if(optionValue==exodusPartOneQuestions[questionNumber-1].options[exodusPartOneQuestions[questionNumber-1].answer]){
+          document.getElementById("option"+optionNumber+"out").classList.add("rightAns");
+        }
+        else{
+          document.getElementById("option"+optionNumber+"out").classList.add("wrongAns");
+        }
+      }
+      else{
+        if(optionValue==exodusPartTwoQuestions[questionNumber-1].options[exodusPartTwoQuestions[questionNumber-1].answer]){
+            document.getElementById("option"+optionNumber+"out").classList.add("rightAns");
+          }
+          else{
+            document.getElementById("option"+optionNumber+"out").classList.add("wrongAns");
+          }
+      }
+    }
+
+    const setScore=()=>{
+      let length=0;
+      if(quizType=='exodus_1')
+        length=exodusPartOneQuestions.length;
+      else
+        length=exodusPartTwoQuestions.length;
+    
+      document.getElementById('scored').innerHTML=`${score}/${length}`
+  }
+  setScore();
+  
+    const setQuestion=()=>{
+      if(quizType=="exodus_1"){
+        status();
+        questionElement.innerHTML=exodusPartOneQuestions[questionNumber-1].question;
+        option1Element.innerHTML=exodusPartOneQuestions[questionNumber-1].options[0];
+        option2Element.innerHTML=exodusPartOneQuestions[questionNumber-1].options[1];
+        option3Element.innerHTML=exodusPartOneQuestions[questionNumber-1].options[2];
+        option4Element.innerHTML=exodusPartOneQuestions[questionNumber-1].options[3];
+
+        if(localStorage.getItem(`answer${questionNumber}`)!=null)
+        {
+          selectedOption(localStorage.getItem(`answer${questionNumber}`));
+        }
+      }
+      else if(quizType=="exodus_2")
+      {
+        status();
+        questionElement.innerHTML=exodusPartTwoQuestions[questionNumber-1].question;
+        option1Element.innerHTML=exodusPartTwoQuestions[questionNumber-1].options[0];
+        option2Element.innerHTML=exodusPartTwoQuestions[questionNumber-1].options[1];
+        option3Element.innerHTML=exodusPartTwoQuestions[questionNumber-1].options[2];
+        option4Element.innerHTML=exodusPartTwoQuestions[questionNumber-1].options[3];
+        if(localStorage.getItem(`answer${questionNumber}`)!=null)
+        {
+          selectedOption(localStorage.getItem(`answer${questionNumber}`));
+        }
+      }
+      else{
+        console.log("No Quiz selected!");
+        quitQuiz();
+      }
+    };
+    setQuestion();
+    
+</script>
+</html>
